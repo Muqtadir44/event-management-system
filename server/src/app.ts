@@ -4,6 +4,8 @@ import cookieParser from 'cookie-parser';
 import { env } from './config/env.js';
 import { errorHandler, notFoundHandler } from './middleware/errorHandler.js';
 import { authRouter } from './routes/auth.routes.js';
+import { dashboardRouter } from './routes/dashboard.routes.js';
+import { eventRouter } from './routes/event.routes.js';
 
 export function createApp(registerExtraRoutes?: (app: Express) => void): Express {
   const app = express();
@@ -25,6 +27,8 @@ export function createApp(registerExtraRoutes?: (app: Express) => void): Express
   });
 
   app.use('/api/auth', authRouter);
+  app.use('/api/events', eventRouter);
+  app.use('/api/dashboard', dashboardRouter);
 
   if (registerExtraRoutes) {
     registerExtraRoutes(app);

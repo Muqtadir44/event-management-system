@@ -19,6 +19,12 @@
         "https://mcp.atlassian.com/v2/mcp",
         "5598"
       ]
+    },
+    "github": {
+      "command": "C:\\nvm4w\\nodejs\\node.exe",
+      "args": [
+        "d:\\FAST\\applied-software-testing\\project\\event-management-system-25k8216\\.agents\\plugins\\ems-mcp\\github-mcp-launcher.cjs"
+      ]
     }
   }
 }

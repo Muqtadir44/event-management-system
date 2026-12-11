@@ -1,5 +1,5 @@
 {
   "name": "ems-mcp",
   "displayName": "Event Management System MCP",
-  "description": "Project-scoped Supabase (read-only) and Atlassian Jira MCP integrations for the Event Management System workspace."
+  "description": "Project-scoped Supabase (read-only), Atlassian Jira, and GitHub MCP integrations for the Event Management System workspace."
 }

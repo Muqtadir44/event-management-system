@@ -1,0 +1,46 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+enum Role {
+  USER
+  ADMIN
+}
+
+model User {
+  id            String   @id @default(uuid())
+  name          String   @db.VarChar(100)
+  email         String   @unique @db.VarChar(255)
+  passwordHash  String   @map("password_hash")
+  role          Role     @default(USER)
+  createdEvents Event[]  @relation("CreatedEvents")
+  createdAt     DateTime @default(now()) @map("created_at")
+  updatedAt     DateTime @updatedAt @map("updated_at")
+
+  @@map("users")
+}
+
+model Event {
+  id            String   @id @default(uuid())
+  title         String   @db.VarChar(100)
+  description   String?  @db.VarChar(2000)
+  startDateTime DateTime @map("start_date_time")
+  endDateTime   DateTime @map("end_date_time")
+  venue         String   @db.VarChar(150)
+  capacity      Int
+  isCancelled   Boolean  @default(false) @map("is_cancelled")
+  createdById   String?  @map("created_by_id")
+  createdBy     User?    @relation("CreatedEvents", fields: [createdById], references: [id], onDelete: SetNull)
+  createdAt     DateTime @default(now()) @map("created_at")
+  updatedAt     DateTime @updatedAt @map("updated_at")
+
+  @@index([startDateTime])
+  @@index([title])
+  @@map("events")
+}

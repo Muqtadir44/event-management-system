@@ -1,0 +1,24 @@
+{
+  "mcpServers": {
+    "supabase": {
+      "command": "C:\\nvm4w\\nodejs\\node.exe",
+      "args": [
+        "C:\\nvm4w\\nodejs\\node_modules\\npm\\bin\\npx-cli.js",
+        "-y",
+        "mcp-remote",
+        "https://mcp.supabase.com/mcp?project_ref=sgolkgmgqohqlqrikzyt&read_only=true",
+        "3334"
+      ]
+    },
+    "atlassian": {
+      "command": "C:\\nvm4w\\nodejs\\node.exe",
+      "args": [
+        "C:\\nvm4w\\nodejs\\node_modules\\npm\\bin\\npx-cli.js",
+        "-y",
+        "mcp-remote",
+        "https://mcp.atlassian.com/v2/mcp",
+        "5598"
+      ]
+    }
+  }
+}

@@ -61,3 +61,36 @@ Retest Notes:
 
 ## 10.6 Defect analysis
 Group failures by module, severity, recurrence and root-cause category. Distinguish product defects from flaky automation, environment failures and bad test data. Re-run failed tests after fixes and add regression coverage.
+
+## 10.7 Actual Project Defect & Automation Issue Log
+- **Open Product Defects:** `0` (`Critical: 0`, `High: 0`, `Medium: 0`, `Low: 0`).
+- **Resolved Automation Issues:** `1` (`AUTO-001` — closed after fix & full 30/30 regression pass).
+
+```text
+Defect / Issue ID: AUTO-001 (Jira: EMS-11)
+Title: Strict-mode locator matched both 'Clear' and 'Clear filters' buttons on EventsPage
+Module: events-crud (tests/e2e/pages/EventsPage.ts)
+Reported by: Agent E (Execution & Defect Analyst)
+Date: 2026-12-11
+Environment / build: Windows, Chromium 159.0.8154.6, Playwright 1.65.2, isolated e2e_test schema
+Severity: Low
+Priority: P2
+Status: Closed
+Classification: Automation Issue (NOT a Product Defect)
+Linked Requirement / User Story: FR-010, FR-018 / US-005
+Linked Test Case: TC-014
+
+Preconditions: Events page open with unmatched search query active.
+Steps to Reproduce:
+1. Search for 'NonExistentEventTitleXYZ999' on /events.
+2. Click eventsPage.clearFiltersButton using regex /clear filters|clear/i.
+
+Expected Result: Clicks 'Clear filters' button in the empty state and restores the 4 baseline events.
+Actual Result: Playwright threw strict mode violation matching 2 buttons ('Clear' in search bar and 'Clear filters' in empty state).
+Reproducibility: 100% prior to fix.
+Evidence (screenshot / trace / logs): Initial run failure output in task-508 (EventsPage.ts:22).
+Impact: Blocked TC-014 automation step only; application UI behaved correctly.
+Workaround: None needed after fix.
+Confirmed Root Cause: Broad case-insensitive regex locator in EventsPage.ts.
+Retest Notes: Updated EventsPage.clearFiltersButton to page.getByRole('button', { name: 'Clear filters', exact: true }) and re-ran full Playwright suite; TC-014 and all 30/30 tests passed in 10.43s.
+```

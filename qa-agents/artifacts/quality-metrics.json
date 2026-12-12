@@ -1,0 +1,79 @@
+{
+  "generatedAt": "2026-12-11T16:48:06.407Z",
+  "execution": {
+    "hasExecutionData": true,
+    "startTime": "2026-12-11T15:37:21.861Z",
+    "durationMs": 334990,
+    "playwrightVersion": "1.65.2",
+    "baseURL": "http://127.0.0.1:5174",
+    "plannedTestCases": 30,
+    "executed": 30,
+    "passed": 30,
+    "failed": 0,
+    "skipped": 0,
+    "notRun": 0,
+    "executionProgressPct": 100,
+    "passRatePct": 100,
+    "failureRatePct": 0
+  },
+  "coverage": {
+    "automatedTestCases": 30,
+    "automationCoveragePct": 100,
+    "functionalRequirementsTotal": 18,
+    "functionalRequirementsCoveredInRtm": 18,
+    "functionalRequirementsVerified": 18,
+    "functionalCoveragePct": 100,
+    "functionalVerifiedPct": 100,
+    "nonFunctionalRequirementsTotal": 10,
+    "nonFunctionalRequirementsCoveredInRtm": 10,
+    "nonFunctionalRequirementsVerified": 10
+  },
+  "defects": {
+    "openTotal": 0,
+    "openCriticalOrHigh": 0,
+    "openBySeverity": {
+      "Critical": 0,
+      "High": 0,
+      "Medium": 0,
+      "Low": 0
+    },
+    "resolvedAutomationIssuesCount": 1
+  },
+  "byModule": [
+    {
+      "module": "auth",
+      "total": 8,
+      "passed": 8,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "module": "authorization",
+      "total": 5,
+      "passed": 5,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "module": "events-crud",
+      "total": 12,
+      "passed": 12,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "module": "dashboard",
+      "total": 3,
+      "passed": 3,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "module": "accessibility-responsive",
+      "total": 2,
+      "passed": 2,
+      "failed": 0,
+      "skipped": 0
+    }
+  ]
+}

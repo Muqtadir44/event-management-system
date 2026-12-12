@@ -1,0 +1,18 @@
+{
+  "openProductDefects": [],
+  "resolvedAutomationIssues": [
+    {
+      "id": "AUTO-001",
+      "jiraKey": "EMS-11",
+      "title": "Strict-mode locator matched both 'Clear' and 'Clear filters' buttons on EventsPage",
+      "module": "events-crud",
+      "severity": "Low",
+      "priority": "P2",
+      "status": "Closed",
+      "linkedReq": "FR-010, FR-018",
+      "linkedTc": "TC-014",
+      "classification": "Automation",
+      "resolution": "Updated EventsPage.clearFiltersButton to page.getByRole('button', { name: 'Clear filters', exact: true }) and re-ran full 30-test suite (30/30 passed)."
+    }
+  ]
+}

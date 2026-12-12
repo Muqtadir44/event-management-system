@@ -13,16 +13,16 @@ Target duration: 8–12 minutes.
 8. **Quality and limitations (1 min):** Show actual pass rate, open defects, coverage and known limitations.
 
 ## Demo preparation checklist
-- [ ] App starts from a clean setup.
-- [ ] Seed admin and standard user accounts work.
-- [ ] Sample events are available.
-- [ ] CRUD can be demonstrated without manual database edits.
-- [ ] Playwright suite runs from documented command.
-- [ ] HTML report is generated.
-- [ ] RTM statuses match actual run evidence.
-- [ ] Defect log contains only real defects (examples clearly labelled).
-- [ ] No API keys, tokens or real user data are visible.
-- [ ] Explain which AI-agent steps are automated and which require human approval.
+- [x] App starts from a clean setup (`npm run db:migrate:deploy`, `npm run db:seed`, `npm run dev`).
+- [x] Seed admin (`admin@ems.local`) and standard user (`user@ems.local`) accounts work (verified via Vitest + Playwright).
+- [x] Sample events are available (5 deterministic events seeded in `public.events`; isolated `e2e_test` schema for Playwright).
+- [x] CRUD can be demonstrated without manual database edits (Admin UI + `/api/events`).
+- [x] Playwright suite runs from documented command (`npm run test:e2e`, `30/30` passed).
+- [x] HTML report is generated (`playwright-report/index.html` + `qa-agents/artifacts/quality-dashboard.html`).
+- [x] RTM statuses match actual run evidence (`05_RTM.md` updated from `test-results/results.json`).
+- [x] Defect log contains only real issues (`0` open product defects; closed automation issue `AUTO-001` recorded, `DEF-EXAMPLE-001` clearly labelled illustrative).
+- [x] No API keys, tokens or real user data are visible (`.env` gitignored, `CLIENT_SECRET_HITS=0`).
+- [x] Explain which AI-agent steps are automated and which require human approval (deterministic TypeScript orchestration scripts in `qa-agents/scripts/` + human-triggered prompt templates in `qa-agents/prompts/`).
 
 ## Questions to prepare for
 - Why use POM?

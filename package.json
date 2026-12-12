@@ -19,7 +19,11 @@
     "test:e2e": "playwright test",
     "test:e2e:ui": "playwright test --ui",
     "test:e2e:headed": "playwright test --headed",
-    "test:e2e:report": "playwright show-report"
+    "test:e2e:report": "playwright show-report",
+    "qa:trace": "tsx qa-agents/scripts/verify-traceability.ts",
+    "qa:report": "tsx qa-agents/scripts/parse-execution-report.ts",
+    "qa:metrics": "tsx qa-agents/scripts/compute-quality-metrics.ts",
+    "qa:orchestrate": "tsx qa-agents/scripts/orchestrate.ts"
   },
   "dependencies": {
     "@prisma/client": "^6.6.0",
